@@ -1,0 +1,25 @@
+#!/bin/bash
+
+if [ "$#" -ne 3 ]; then
+    echo "Usage: $0 <source_dir> <target_dir> <prefix>"
+    exit 1
+fi
+
+source_dir="$1"
+target_dir="$2"
+prefix="$3"
+
+if [ ! -d "$source_dir" ]; then
+    echo "Source directory does not exist"
+    exit 1
+fi
+
+mkdir -p "$target_dir"
+
+timestamp=$(date +"%Y_%m_%d_%H_%M")
+archive_name="${prefix}${timestamp}.tar.gz"
+
+tar -czf "${target_dir}/${archive_name}" -C "$source_dir" .
+
+echo "Archive created: ${target_dir}/${archive_name}"
+
